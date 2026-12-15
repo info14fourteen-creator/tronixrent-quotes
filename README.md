@@ -68,6 +68,11 @@ of clock skew. Compare the full JSON timestamps to detect repeat snapshots.
 The [worked example with JavaScript](https://output.pub/n28ty2bc) is available
 until 14 January 2027; the CSV here remains the reference for this test.
 
+For notifications, compare each price with the last alert for that pair,
+not the timestamp of the last response. The [Python replay](https://pastyx.pages.dev/tron-energy-price-alerts-in-python-six-snapshots-zero-notifications)
+uses this CSV to test that all four packages stay quiet, then checks that
+two small moves can cross a threshold together.
+
 ## Reading pool inventory in JavaScript
 
 A wallet displaying both quotes and inventory should keep those fields separate.
