@@ -79,6 +79,17 @@ This is a pool total, not a per-transfer requirement or a wallet balance.
 
 [中文示例：如何测试 TRON 资源池数值的 32 位溢出边界](https://slugpost.com/tron-energy-pool-javascript-uint32)
 
+## Two integration checks
+
+- **Out-of-order responses.** Send A, then B. Finish B with `ready: false`
+  before A returns `ready: true`. A single-selection panel should still show
+  B as unavailable. The [request sequence diagram and JavaScript test](https://markdown.pikselimaa.fi/v/kcwURFHlasyZSb0Sdlqn6g)
+  also cover late responses after a timeout (view link valid until 15 December 2027).
+- **Order history is not a quote.** In two historical rows for 64,285 Energy,
+  `publicAmountTrx` was `"4.88"` in both rows but the expected amounts differed
+  by 2,673 sun. Do not reconstruct one field from the other or infer a payment
+  from either. [Пример сверки двух записей в Python на русском](https://mdbin.sivaramp.com/p/hlcfr63t)
+
 ## Scope and source
 
 This guide is maintained by the team behind a paid rental service. It
