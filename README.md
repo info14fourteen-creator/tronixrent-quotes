@@ -54,6 +54,20 @@ Both snapshots are complete for this exercise. Array order changes on purpose.
 The two 65,000 rows cannot be treated as competing quotes for the same
 bundle. The zero in the last pair is not a discount.
 
+## Did the snapshot change if the price stayed the same?
+
+Yes, in [six GET responses on 15 December 2026](examples/quote-clocks-2026-12-15.csv)
+all four package prices stayed constant while each snapshot had a different
+timestamp. The CSV column names encode Energy, Bandwidth and the price unit.
+Only the quote fields and clocks are included.
+
+To reproduce the check, subtract the second timestamp from the first in
+milliseconds. The first row gives -518 ms. HTTP Date only includes whole
+seconds, so a negative difference within the same second is not evidence
+of clock skew. Compare the full JSON timestamps to detect repeat snapshots.
+The [worked example with JavaScript](https://output.pub/n28ty2bc) is available
+until 14 January 2027; the CSV here remains the reference for this test.
+
 ## Scope and source
 
 This guide is maintained by the team behind a paid rental service. It
