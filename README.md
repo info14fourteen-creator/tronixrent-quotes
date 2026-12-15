@@ -79,8 +79,13 @@ This is a pool total, not a per-transfer requirement or a wallet balance.
 
 [中文示例：如何测试 TRON 资源池数值的 32 位溢出边界](https://slugpost.com/tron-energy-pool-javascript-uint32)
 
-## Two integration checks
+## Integration checks
 
+- **Browser access.** A failed fetch is not a quote with `ready: false`.
+  On 15 December 2026, Chrome blocked a read from a local test page
+  because the response lacked `Access-Control-Allow-Origin`. Node.js
+  could read the same URL. Check the console before marking a package
+  unavailable. [Проверка CORS и пример на Node.js](https://www.markdrop.in/tronixrent-cors-ru)
 - **Out-of-order responses.** Send A, then B. Finish B with `ready: false`
   before A returns `ready: true`. A single-selection panel should still show
   B as unavailable. The [request sequence diagram and JavaScript test](https://markdown.pikselimaa.fi/v/kcwURFHlasyZSb0Sdlqn6g)
