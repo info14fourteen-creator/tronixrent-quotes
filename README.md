@@ -68,6 +68,17 @@ of clock skew. Compare the full JSON timestamps to detect repeat snapshots.
 The [worked example with JavaScript](https://output.pub/n28ty2bc) is available
 until 14 January 2027; the CSV here remains the reference for this test.
 
+## Reading pool inventory in JavaScript
+
+A wallet displaying both quotes and inventory should keep those fields separate.
+We observed `result.pool.availableEnergy` equal to 4,525,261,212 at
+2026-12-15 08:35:33 UTC. A 32-bit conversion would turn this into
+230,293,916, which can still look plausible. For this field, check
+`Number.isSafeInteger(n) && n >= 0` instead of coercing with `n | 0`.
+This is a pool total, not a per-transfer requirement or a wallet balance.
+
+[中文示例：如何测试 TRON 资源池数值的 32 位溢出边界](https://slugpost.com/tron-energy-pool-javascript-uint32)
+
 ## Scope and source
 
 This guide is maintained by the team behind a paid rental service. It
