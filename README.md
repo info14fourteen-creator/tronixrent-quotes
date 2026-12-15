@@ -1,0 +1,60 @@
+# TronixRent quotes
+
+A read-only [Agent Skill](https://agentskills.io/specification) for comparing
+TRON Energy and Bandwidth quotes from [TronixRent](https://tronix.rent/).
+The only instruction file is [SKILL.md](SKILL.md). It contains no executable
+code. No API key, wallet connection, account or package installation is needed
+to inspect the [public feed](https://tronix.rent/v1/dashboard).
+
+## Try a question
+
+- Which Energy and Bandwidth pairs have a usable TronixRent price? Show the snapshot time.
+- Why does my table show zero TRX when the provider is unavailable?
+- Compare the two sample snapshots below. Which prices actually changed?
+
+## Offline example
+
+These are synthetic inputs for testing a wallet interface, not live quotes.
+Both snapshots are complete for this exercise. Array order changes on purpose.
+
+```json
+[
+  {
+    "ok": true,
+    "result": {
+      "generatedAt": "2026-01-01T00:00:00Z",
+      "economics": {"transfers": [
+        {"energyAmount":65000,"bandwidthAmount":350,"ready":true,"rentAmountSun":"2230000","burnAmountSun":"6500000"},
+        {"energyAmount":131000,"bandwidthAmount":350,"ready":true,"rentAmountSun":"3580000"}
+      ]}
+    }
+  },
+  {
+    "ok": true,
+    "result": {
+      "generatedAt": "2026-01-01T00:01:00Z",
+      "economics": {"transfers": [
+        {"energyAmount":131000,"bandwidthAmount":350,"ready":false,"rentAmountSun":"0"},
+        {"energyAmount":65000,"bandwidthAmount":350,"ready":true,"rentAmountSun":"2300001"},
+        {"energyAmount":65000,"bandwidthAmount":600,"ready":true,"rentAmountSun":"2400000"}
+      ]}
+    }
+  }
+]
+```
+
+| Energy | Bandwidth | First TRX | Second TRX | Change in SUN |
+| ---: | ---: | ---: | ---: | ---: |
+| 65,000 | 350 | 2.23 | 2.300001 | +70,001 |
+| 65,000 | 600 | Not listed | 2.4 | New pair |
+| 131,000 | 350 | 3.58 | Unavailable | Not comparable |
+
+The two 65,000 rows cannot be treated as competing quotes for the same
+bundle. The zero in the last pair is not a discount.
+
+## Scope and source
+
+This guide is maintained by the team behind a paid rental service. It
+describes its own feed, not market-wide pricing. A quote is not an order.
+For field types see the [public OpenAPI definition](https://gist.github.com/info14fourteen-creator/27d132c7b6f4c32c5d26149ca6354be0).
+For product context see [TRON resource routing](https://tronix.rent/tron-energy-api).
