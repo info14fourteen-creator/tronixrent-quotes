@@ -1,5 +1,7 @@
 # TronixRent quotes
 
+[简体中文：如何核对能量和带宽报价，识别无效价格](https://md.rajkar.dev/tron-energy-bandwidth-quotes-zh)
+
 A read-only [Agent Skill](https://agentskills.io/specification) for comparing
 TRON Energy and Bandwidth quotes from [TronixRent](https://tronix.rent/).
 The only instruction file is [SKILL.md](SKILL.md). It contains no executable
